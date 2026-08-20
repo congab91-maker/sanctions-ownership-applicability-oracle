@@ -1,0 +1,6 @@
+{
+  "case_id": "similar-name-demo-001",
+  "target_registry_id": "ORG-2002",
+  "target_identity_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "expected_result": "NO_PUBLIC_MATCH"
+}

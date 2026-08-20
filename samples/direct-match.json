@@ -1,0 +1,6 @@
+{
+  "case_id": "direct-demo-001",
+  "target_registry_id": "ORG-1001",
+  "target_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expected_result": "DIRECT_MATCH"
+}
