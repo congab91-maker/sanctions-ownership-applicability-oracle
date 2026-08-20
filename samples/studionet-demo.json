@@ -1,0 +1,14 @@
+{
+  "network": "studionet",
+  "chain_id": 61999,
+  "contract": "0x3F9AA35A87F554863BC59dCBA3B3fd7369b7a0C3",
+  "regime_id": "demo-regime-1",
+  "regime_version": "2026-08-20",
+  "authority_origin": "https://jsonplaceholder.typicode.com",
+  "source_url": "https://jsonplaceholder.typicode.com/todos/1",
+  "source_id": "public-record",
+  "source_digest": "6079a162cf49972bbcf2fb4001f31dd7cc80b2f3fdd626a708093758cddb2bd7",
+  "successful_lifecycle": "create_regime -> add_regime_source -> seal_regime -> activate_regime",
+  "negative_call": "seal_regime(\"demo-regime-1\")",
+  "negative_expected": "revert: REGIME_NOT_DRAFT"
+}

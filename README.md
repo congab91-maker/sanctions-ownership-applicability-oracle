@@ -4,7 +4,17 @@ A bounded GenLayer public-evidence oracle for manual risk routing when a named o
 
 ## Status
 
-Implementation in progress. No contract is deployed yet; this repository contains no on-chain evidence or legal determination.
+Deployed and tested on GenLayer Studionet (chain ID 61999). The deployment is a technical evidence instance, not a legal determination or universal sanctions clearance.
+
+## Live deployment evidence
+
+- Contract: [0x3F9AA35A87F554863BC59dCBA3B3fd7369b7a0C3](https://explorer-studio.genlayer.com/address/0x3F9AA35A87F554863BC59dCBA3B3fd7369b7a0C3)
+- Deploy transaction: [FINALIZED](https://explorer-studio.genlayer.com/tx/0xa1d124398ca3944ecdcd28c8ddb0a84e7d5f378929e1c1331bf32f0cc0b2193a)
+- Regime creation: [FINALIZED](https://explorer-studio.genlayer.com/tx/0xb8cad321672b4c630379acaa8a17c4c6269f01bcf70851700f09e491495edb4d)
+- Source registration: [FINALIZED](https://explorer-studio.genlayer.com/tx/0xff3a94ff99470f87ef71a20c3895aa3a472f6f57a1272e9b61b8ae7bbaac7ba1)
+- Seal and activation: [FINALIZED](https://explorer-studio.genlayer.com/tx/0x5e151263290f21f327bfc41c15cabdda83ae3284348c9ac5cead4d1011069619), [FINALIZED](https://explorer-studio.genlayer.com/tx/0x941db339823b19093274a0aa3fc9b5409d9397c0a953af87842d8615eaabad31)
+- Successful regime/source lifecycle calls above were verified as `SUCCESS` in the public Explorer; the separate assessment attempts were not used as evidence because their UI-entered case identifiers were malformed and the calls correctly rolled back.
+- Negative transition: [FINALIZED revert/error transaction](https://explorer-studio.genlayer.com/tx/0xdc66cdef64721e05495e8c6e81bd4903fc922717cb9a2e87e5fe04835bb9d67e3); attempting `seal_regime("demo-regime-1")` after activation was rejected.
 
 ## Safety boundary
 
@@ -56,6 +66,7 @@ contracts/sanctions_ownership_applicability_oracle.py
 tests/test_sanctions_ownership_applicability_oracle.py
 samples/direct-match.json
 samples/similar-name-no-identity-match.json
+samples/studionet-demo.json
 docs/specification.md
 ```
 
