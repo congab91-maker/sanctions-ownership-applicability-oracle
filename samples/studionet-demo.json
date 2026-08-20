@@ -39,13 +39,14 @@
     "target_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "source_ids_json": "[\"list-record\",\"registry-record\",\"rule-record\"]"
   },
-  "finalized_readback": {
+  "derived_integration_view": {
     "identity_status": "UNRESOLVED",
     "ownership_bps": 0,
     "regime_version": "2026-08-21",
     "result": "UNRESOLVED",
     "revision": 1
   },
+  "derived_integration_view_evidence": "Derived from the public assessment receipt and exact public contract code; a read-only SDK call does not create an Explorer receipt.",
   "transactions": {
     "deploy": "0xdc0b226279b54b14ecd64b5a6625237b804f80187119c8afa53048fb7b9ad7b3",
     "create_regime": "0x809d2e07cdd9a087ad0937da9e2942f4308eeb7204aa09f60fe3b61d9acfc9f0",

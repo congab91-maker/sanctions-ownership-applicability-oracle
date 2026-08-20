@@ -24,11 +24,13 @@ The exact demo inputs are committed in [`samples/studionet-demo.json`](samples/s
 | Assess with public-source retrieval and LLM extraction | [`0x5de5…1bd1`](https://explorer-studio.genlayer.com/tx/0x5de5e2b52b2462860f269987de93f585c530e0007c688a7a2bd55876cd551bd1) | 3 agree / 2 idle; Accepted | `FINALIZED`, `SUCCESS`; fail-closed result `UNRESOLVED` |
 | Counterexample: seal the active regime again | [`0x64d2…6304`](https://explorer-studio.genlayer.com/tx/0x64d281e8bef5d6098c273ed1f5a3a3219eb66a507e8d74bf0cb80c1f3b166304) | Deterministic lifecycle guard | `FINALIZED`, rollback `REGIME_NOT_DRAFT`; no state mutation |
 
-Authoritative `latest-final` readback from `read_risk_signal("case-demo-3")`:
+The public assessment receipt and contract code deterministically imply this integration view for revision 1:
 
 ```json
 {"identity_status":"UNRESOLVED","ownership_bps":0,"regime_version":"2026-08-21","result":"UNRESOLVED","revision":1}
 ```
+
+This JSON is a reproduction record, not a separate public receipt: read-only SDK calls do not create Explorer transactions. The public proof is the linked assessment receipt, including its consensus-bound equivalence output, together with the exact public contract code that derives the view.
 
 Only the hashes above are release evidence. Earlier operator-input rollback attempts visible in the contract history did not mutate state.
 
@@ -103,7 +105,7 @@ $env:GENVM_VERSION='v0.3.0-rc7'
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q tests\test_sanctions_ownership_applicability_oracle.py
 ```
 
-The current suite has 15 tests covering authorization and lifecycle guards, source/origin/digest failures, malformed-output fail-closed behavior, transport rollback, exact identity, one/two-edge ownership, 4,999/5,000 bps, challenge/replay behavior, and differential validator mutations. Studionet evidence above separately verifies deployment, lifecycle, Full Consensus execution, finalized readback, and the negative transition.
+The current suite has 15 tests covering authorization and lifecycle guards, source/origin/digest failures, malformed-output fail-closed behavior, transport rollback, exact identity, one/two-edge ownership, 4,999/5,000 bps, challenge/replay behavior, and differential validator mutations. Studionet evidence above separately verifies deployment, lifecycle, Full Consensus execution, the consensus-bound assessment output, and the negative transition.
 
 ## Consensus engineering lessons
 
