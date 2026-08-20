@@ -1,14 +1,71 @@
 {
   "network": "studionet",
   "chain_id": 61999,
-  "contract": "0x3F9AA35A87F554863BC59dCBA3B3fd7369b7a0C3",
-  "regime_id": "demo-regime-1",
-  "regime_version": "2026-08-20",
-  "authority_origin": "https://jsonplaceholder.typicode.com",
-  "source_url": "https://jsonplaceholder.typicode.com/todos/1",
-  "source_id": "public-record",
-  "source_digest": "6079a162cf49972bbcf2fb4001f31dd7cc80b2f3fdd626a708093758cddb2bd7",
-  "successful_lifecycle": "create_regime -> add_regime_source -> seal_regime -> activate_regime",
-  "negative_call": "seal_regime(\"demo-regime-1\")",
-  "negative_expected": "revert: REGIME_NOT_DRAFT"
+  "contract": "0xC101b7294b722367b6359F97f4539fa0341d074B",
+  "deployed_code_sha256": "B561ECBDBB351FCD6E810AA8DEC98DCB74F18D943818DD9FB855C50DACFA165B",
+  "regime": {
+    "regime_id": "demo-regime-3",
+    "version": "2026-08-21",
+    "list_version_digest": "6079a162cf49972bbcf2fb4001f31dd7cc80b2f3fdd626a708093758cddb2bd7",
+    "rule_version_digest": "be51c18fa8d7153de129fe7d5cbb393edd0d5813917069becbab49b05541eacb",
+    "threshold_bps": 5000,
+    "authority_origin": "https://jsonplaceholder.typicode.com"
+  },
+  "sources": [
+    {
+      "source_id": "list-record",
+      "source_kind": "LIST",
+      "source_url": "https://jsonplaceholder.typicode.com/todos/1",
+      "source_digest": "6079a162cf49972bbcf2fb4001f31dd7cc80b2f3fdd626a708093758cddb2bd7"
+    },
+    {
+      "source_id": "rule-record",
+      "source_kind": "RULE",
+      "source_url": "https://jsonplaceholder.typicode.com/todos/2",
+      "source_digest": "be51c18fa8d7153de129fe7d5cbb393edd0d5813917069becbab49b05541eacb"
+    },
+    {
+      "source_id": "registry-record",
+      "source_kind": "REGISTRY",
+      "source_url": "https://jsonplaceholder.typicode.com/todos/3",
+      "source_digest": "ca6320ce78bbcb6568e7a56664529fd0b562ecc05181601e676054512c430192"
+    }
+  ],
+  "case": {
+    "case_id": "case-demo-3",
+    "regime_id": "demo-regime-3",
+    "regime_version": "2026-08-21",
+    "target_registry_id": "ORG-1001",
+    "target_identity_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_ids_json": "[\"list-record\",\"registry-record\",\"rule-record\"]"
+  },
+  "finalized_readback": {
+    "identity_status": "UNRESOLVED",
+    "ownership_bps": 0,
+    "regime_version": "2026-08-21",
+    "result": "UNRESOLVED",
+    "revision": 1
+  },
+  "transactions": {
+    "deploy": "0xdc0b226279b54b14ecd64b5a6625237b804f80187119c8afa53048fb7b9ad7b3",
+    "create_regime": "0x809d2e07cdd9a087ad0937da9e2942f4308eeb7204aa09f60fe3b61d9acfc9f0",
+    "add_list_source": "0xd3c8837fe27b6d1ee4b461f0dc90a906b02fd60e14a433d16a4a687f279756e9",
+    "add_rule_source": "0xa2a40ee53343c5635e8e4eafa5e92eee36d1821392bd559a19939686d2947e02",
+    "add_registry_source": "0xbff487a45102e336289d98495ebfe37cfbb2bc408428d09be058c94b07a41fd6",
+    "seal_regime": "0xd1b895dcf19ca1ad4d607db2f296b3da284fc8f685e532a2c4c47df6ef82c227",
+    "activate_regime": "0xdfe8c95ad696e462987b7f142f943ebf1c5540e6135674ba62343d79a0f094d7",
+    "open_entity_case": "0xac07df741818fc103e5f349fc88949f02ab6792ff702e1f238b2d24a0644e024",
+    "assess_entity": "0x5de5e2b52b2462860f269987de93f585c530e0007c688a7a2bd55876cd551bd1",
+    "negative_reseal": "0x64d281e8bef5d6098c273ed1f5a3a3219eb66a507e8d74bf0cb80c1f3b166304"
+  },
+  "assessment_consensus": {
+    "execution_mode": "Normal",
+    "initial_validators": 5,
+    "agree": 3,
+    "idle": 2,
+    "consensus_result": "Accepted",
+    "execution_result": "SUCCESS"
+  },
+  "negative_call": "seal_regime(\"demo-regime-3\")",
+  "negative_expected": "FINALIZED rollback: REGIME_NOT_DRAFT"
 }

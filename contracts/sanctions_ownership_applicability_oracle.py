@@ -124,6 +124,49 @@ def _validator_exact(leader_result: object, rerun) -> bool:
         return False
 
 
+def _validator_assessment(
+    leader_result: object,
+    rerun,
+    case_id: str,
+    target_registry_id: str,
+    target_identity_digest: str,
+    threshold_bps: int,
+) -> bool:
+    if not isinstance(leader_result, gl.vm.Return):
+        return False
+    try:
+        leader = _validate_assessment(
+            leader_result.calldata, case_id, target_registry_id, target_identity_digest
+        )
+        validator = rerun()
+        leader_value = json.loads(leader)
+        validator_value = json.loads(validator)
+        return (
+            _derive_result(leader, threshold_bps) == _derive_result(validator, threshold_bps)
+            and leader_value["identity_status"] == validator_value["identity_status"]
+            and leader_value["direct_match"] == validator_value["direct_match"]
+            and leader_value["listed_owner_registry_id"] == validator_value["listed_owner_registry_id"]
+            and leader_value["edges"] == validator_value["edges"]
+            and leader_value["evidence_complete"] == validator_value["evidence_complete"]
+        )
+    except Exception:
+        return False
+
+
+def _unresolved_assessment(case_id: str, target_registry_id: str, target_identity_digest: str) -> str:
+    return _canonical(
+        {
+            "schema": "SOAO_ASSESSMENT_V1",
+            "case_id": case_id,
+            "target_registry_id": target_registry_id,
+            "target_identity_digest": target_identity_digest,
+            "identity_status": "UNRESOLVED",
+            "direct_match": False,
+            "listed_owner_registry_id": "",
+            "edges": [],
+            "evidence_complete": False,
+        }
+    )
 def _validate_assessment(raw: object, case_id: str, target_registry_id: str, target_identity_digest: str) -> str:
     if isinstance(raw, str):
         try:
@@ -444,6 +487,7 @@ class SanctionsOwnershipApplicabilityOracle(gl.Contract):
         expected_case_id = case_id
         expected_target_id = case.target_registry_id
         expected_identity_digest = case.target_identity_digest
+        threshold_bps = int(regime.threshold_bps)
 
         def leader_fn() -> str:
             sources: list[dict] = []
@@ -467,15 +511,31 @@ class SanctionsOwnershipApplicabilityOracle(gl.Contract):
                 "must equal listed_owner_registry_id. No name similarity is sufficient. INPUT_JSON:\\n"
                 + _canonical({"case_id": expected_case_id, "target_registry_id": expected_target_id, "target_identity_digest": expected_identity_digest, "sources": sources})
             )
-            return _validate_assessment(
-                gl.nondet.exec_prompt(prompt, response_format="json"), expected_case_id, expected_target_id, expected_identity_digest
-            )
+            raw_assessment = gl.nondet.exec_prompt(prompt, response_format="json")
+            try:
+                return _validate_assessment(
+                    raw_assessment,
+                    expected_case_id,
+                    expected_target_id,
+                    expected_identity_digest,
+                )
+            except Exception:
+                return _unresolved_assessment(
+                    expected_case_id, expected_target_id, expected_identity_digest
+                )
 
         def validator_fn(leader_result: object) -> bool:
-            return _validator_exact(leader_result, leader_fn)
+            return _validator_assessment(
+                leader_result,
+                leader_fn,
+                expected_case_id,
+                expected_target_id,
+                expected_identity_digest,
+                threshold_bps,
+            )
 
         assessment_json = gl.vm.run_nondet(leader_fn, validator_fn)
-        result, ownership_bps, path_mask = _derive_result(assessment_json, int(regime.threshold_bps))
+        result, ownership_bps, path_mask = _derive_result(assessment_json, threshold_bps)
         revision = int(case.revision) + 1
         assessment_key = case_id + ":" + str(revision)
         self.assessments[assessment_key] = AssessmentRecord(

@@ -188,6 +188,15 @@ def test_source_drift_leaves_case_open(direct_deploy, direct_vm):
     assert json.loads(contract.get_case("case-1"))["status"] == "OPEN"
 
 
+def test_llm_transport_failure_leaves_case_open(direct_deploy, direct_vm):
+    contract = seeded(direct_deploy, direct_vm)
+    for source_id in SOURCE_IDS:
+        mock_source(direct_vm, source_id)
+    with pytest.raises(Exception):
+        contract.assess_entity("case-1")
+    assert json.loads(contract.get_case("case-1"))["status"] == "OPEN"
+
+
 def test_source_redirect_is_rejected(direct_deploy, direct_vm):
     contract = direct_deploy(CONTRACT)
     direct_vm.mock_web(
@@ -247,16 +256,18 @@ def test_validator_binds_each_valid_ownership_consequence(direct_deploy, direct_
     assert direct_vm.run_validator() is False
 
 
-def test_rejects_bad_source_manifest_and_malformed_assessment(direct_deploy, direct_vm):
+def test_malformed_llm_assessment_fails_closed_and_rejects_bad_source_manifest(direct_deploy, direct_vm):
     contract = seeded(direct_deploy, direct_vm)
     malformed = assessment()
     del malformed["evidence_complete"]
     mock_assessment(direct_vm, malformed)
-    with direct_vm.expect_revert("ASSESSMENT_SCHEMA_INVALID"):
-        contract.assess_entity("case-1")
+    contract.assess_entity("case-1")
+    assert direct_vm.run_validator() is True
+    assert read_signal(contract)["result"] == "UNRESOLVED"
     direct_vm.clear_mocks()
     direct_vm.clear_validators()
 
-    run_assessment(contract, direct_vm, assessment())
+    contract.challenge_entity("case-1", 1, canonical(SOURCE_IDS))
+    run_assessment(contract, direct_vm, assessment(), "resolve_challenge")
     with direct_vm.expect_revert("SOURCE_IDS_NOT_UNIQUE_SORTED"):
-        contract.challenge_entity("case-1", 1, canonical(["rule-record", "rule-record"]))
+        contract.challenge_entity("case-1", 2, canonical(["rule-record", "rule-record"]))

@@ -27,11 +27,11 @@ Case:   OPEN -> ASSESSED -> CHALLENGED -> ASSESSED
 - `OWNERSHIP_RULE_MATCH`: every retained edge is exact-bound and aggregate bps is at least the sealed threshold.
 - `NO_PUBLIC_MATCH`: sealed evidence is complete for the bounded organization-only scope and no direct/ownership match exists.
 - `MORE_EVIDENCE_REQUIRED`: an expected public edge/identifier is missing, conflicting, or outside the allowed organization-only boundary.
-- `UNRESOLVED`: transient source/LLM/consensus failure or an unsupported/malformed source result.
+- `UNRESOLVED`: the LLM transport returned content that could not satisfy the closed extraction schema, so the leader emits a canonical fail-closed assessment that validators must independently reproduce. Web, LLM transport, VM, or consensus exceptions roll back and leave the case retryable.
 
 ## Consensus payload and binding
 
-The leader and every validator independently fetch the sealed public sources, reduce them to a bounded projection, and ask the LLM for a strict JSON extraction.  The prompt treats every fetched document as hostile, prohibits legal conclusions and fuzzy matching, and only permits the closed schema.  The validator rejects non-`Return`, malformed output, wrong IDs, non-integer/bool bps, unknown fields, extra edges, mismatched source digest, or invariant violations.
+The leader and every validator independently fetch the sealed public sources, reduce them to a bounded projection, and ask the LLM for a strict JSON extraction. The prompt treats every fetched document as hostile, prohibits legal conclusions and fuzzy matching, and only permits the closed schema. After a successful LLM transport, malformed returned content is normalized to one canonical `UNRESOLVED` extraction. The validator rejects non-`Return`, transport/VM failures, wrong IDs, non-integer/bool bps, unknown fields, extra edges, mismatched source digests, invariant violations, or any consequential-field difference between leader and rerun.
 
 Every consequential payload field is exact-compared by a custom `gl.vm.run_nondet` leader/validator pair:
 
